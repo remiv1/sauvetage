@@ -1,0 +1,51 @@
+@use 'variables' as v;
+@use 'sass:color';
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: v.$space-sm;
+  padding: v.$space-lg 0;
+}
+
+.page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.page-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 v.$space-xs;
+  border: 1px solid v.$gray-200;
+  border-radius: v.$radius-xs;
+  background: #fff;
+  color: v.$gray-700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: v.$font-primary;
+
+  &:hover {
+    background: color.adjust(v.$primary-color, $lightness: 45%);
+    border-color: v.$primary-color;
+    color: v.$primary-color;
+  }
+
+  &.current {
+    background: v.$primary-color;
+    color: #fff;
+    border-color: v.$primary-color;
+    cursor: default;
+  }
+}
+
+.page-ellipsis {
+  padding: 0 v.$space-xs;
+  color: v.$gray-400;
+}

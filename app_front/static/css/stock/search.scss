@@ -1,4 +1,5 @@
 @use "../core/variables" as variables;
+@use "../core/pagination";
 @use "sass:color";
 
 /* ============================================================================ */
@@ -450,56 +451,6 @@ details[open] > .accordion-toggle {
     p {
         font-size: 1.05rem;
     }
-}
-
-/* ── Pagination ──────────────────────────────────────────────────────────── */
-.pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: variables.$space-sm;
-    padding: variables.$space-lg 0;
-}
-
-.page-numbers {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-}
-
-.page-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 32px;
-    height: 32px;
-    padding: 0 variables.$space-xs;
-    border: 1px solid variables.$gray-200;
-    border-radius: variables.$radius-xs;
-    background: #fff;
-    color: variables.$gray-700;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: variables.$font-primary;
-
-    &:hover {
-        background: rgba(variables.$primary-color, 0.06);
-        border-color: variables.$primary-color;
-        color: variables.$primary-color;
-    }
-
-    &.current {
-        background: variables.$primary-color;
-        color: #fff;
-        border-color: variables.$primary-color;
-        cursor: default;
-    }
-}
-
-.page-ellipsis {
-    padding: 0 variables.$space-xs;
-    color: variables.$gray-400;
 }
 
 /* ── Modale Dilicom ──────────────────────────────────────────────────────── */

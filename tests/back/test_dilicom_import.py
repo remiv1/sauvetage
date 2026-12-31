@@ -503,6 +503,16 @@ def test_dilicom_imports_two_vat_prices_for_single_product(
         float(price.vat_rate_id or 0) for price in values["object_prices"]
     } == {vat_5.id, vat_20.id}
 
+    existing = GeneralObjects(
+        supplier_id=supplier.id,
+        general_object_type="book",
+        ean13=values["general_object"].ean13,
+        name="Livre existant",
+        description="Livre existant",
+    )
+    db_session_main.add(existing)
+    db_session_main.flush()
+
     repo = ObjectsRepository(db_session_main)
     repo.save_or_update_from_object(
         general_object=values["general_object"],
@@ -513,6 +523,8 @@ def test_dilicom_imports_two_vat_prices_for_single_product(
 
     stored = repo.get_by_ref(values["general_object"].ean13)
     assert stored is not None
+    assert stored.id == existing.id
+    assert stored.supplier_id == supplier.id
     assert len(stored.prices) == 2
     assert all(price.to_date is None for price in stored.prices)
     assert {float(price.price) for price in stored.prices} == {7.58, 7.42}

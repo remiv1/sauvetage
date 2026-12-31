@@ -1,4 +1,5 @@
 {# Fragment HTMX — Tableau des taux de TVA paginé #}
+{% from "common/pagination.html" import pagination %}
 
 {% set total_pages = (total / per_page) | round(0, 'ceil') | int %}
 {% set total_pages = total_pages if total_pages > 0 else 1 %}
@@ -9,6 +10,7 @@
 </div>
 
 {% if items %}
+{{ pagination(page, total_pages, 'admin_vat.vat_table', '#vat-table-wrapper', '#vat-search-filters') }}
 <div class="table-responsive">
     <table class="admin-table">
         <thead>
@@ -61,24 +63,7 @@
     </table>
 </div>
 
-{# Pagination #}
-{% if total_pages > 1 %}
-<div class="pagination">
-    {% if page > 1 %}
-    <button class="btn btn-secondary btn-sm"
-            hx-get="{{ url_for('admin_vat.vat_table') }}?page={{ page - 1 }}"
-            hx-target="#vat-table-wrapper" hx-swap="innerHTML"
-            hx-include="#vat-search-filters">← Précédent</button>
-    {% endif %}
-    <span class="page-info">{{ page }} / {{ total_pages }}</span>
-    {% if page < total_pages %}
-    <button class="btn btn-secondary btn-sm"
-            hx-get="{{ url_for('admin_vat.vat_table') }}?page={{ page + 1 }}"
-            hx-target="#vat-table-wrapper" hx-swap="innerHTML"
-            hx-include="#vat-search-filters">Suivant →</button>
-    {% endif %}
-</div>
-{% endif %}
+{{ pagination(page, total_pages, 'admin_vat.vat_table', '#vat-table-wrapper', '#vat-search-filters') }}
 
 {% else %}
 <div class="empty-state">

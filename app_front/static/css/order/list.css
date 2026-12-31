@@ -1,5 +1,52 @@
 @charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100..900;1,100..900&family=Italianno&display=swap");
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 0;
+}
+
+.page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.page-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 0.25rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  background: #fff;
+  color: #404040;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: "Asap", sans-serif;
+}
+.page-num:hover {
+  background: rgb(33.5294117647%, 38.3200847907%, 100%);
+  border-color: #00086f;
+  color: #00086f;
+}
+.page-num.current {
+  background: #00086f;
+  color: #fff;
+  border-color: #00086f;
+  cursor: default;
+}
+
+.page-ellipsis {
+  padding: 0 0.25rem;
+  color: #a0a0a0;
+}
+
 /* ============================================================================ */
 /* Commandes — Page de gestion                                                 */
 /* ============================================================================ */
@@ -337,54 +384,6 @@ details[open] > .accordion-toggle {
 }
 .no-results p {
   font-size: 1.05rem;
-}
-
-/* ── Pagination ──────────────────────────────────────────────────────────── */
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 2rem 0;
-}
-
-.page-numbers {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.page-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 32px;
-  height: 32px;
-  padding: 0 0.25rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 5px;
-  background: #fff;
-  color: #404040;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: all 0.15s;
-  font-family: "Asap", sans-serif;
-}
-.page-num:hover {
-  background: rgb(33.5294117647%, 38.3200847907%, 100%);
-  border-color: #00086f;
-  color: #00086f;
-}
-.page-num.current {
-  background: #00086f;
-  color: #fff;
-  border-color: #00086f;
-  cursor: default;
-}
-
-.page-ellipsis {
-  padding: 0 0.25rem;
-  color: #a0a0a0;
 }
 
 /* ── Modale ──────────────────────────────────────────────────────────────── */

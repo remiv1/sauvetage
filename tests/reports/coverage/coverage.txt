@@ -155,7 +155,7 @@ db_models/repositories/objects/media.py                    135     72     44    
 db_models/repositories/objects/media_access_token.py        42     26      0      0    38%
 db_models/repositories/objects/obj_metadatas.py             78     47     30      2    34%
 db_models/repositories/objects/object_tags.py               60     42     18      0    23%
-db_models/repositories/objects/objects.py                  251     71     82     11    68%
+db_models/repositories/objects/objects.py                  253     72     84     12    68%
 db_models/repositories/objects/other_objects.py             47     29     14      1    31%
 db_models/repositories/objects/prices.py                    33     18      2      0    43%
 db_models/repositories/objects/variations.py                72     41     16      1    36%
@@ -179,7 +179,7 @@ db_models/services/__init__.py                               0      0      0    
 db_models/services/auth.py                                  58     58     10      0     0%
 db_models/services/decorators.py                             9      9      0      0     0%
 db_models/services/dilicom/__init__.py                      18      0      0      0   100%
-db_models/services/dilicom/base.py                         585    138    224     44    73%
+db_models/services/dilicom/base.py                         575    134    224     42    73%
 db_models/services/henrri/__init__.py                        5      0      0      0   100%
 db_models/services/henrri/base.py                           56      4      6      1    92%
 db_models/services/henrri/customers.py                      50     30     16      2    36%
@@ -213,4 +213,4 @@ db_models/services/woo_commerce/products/variations.py      55      8     18    
 db_models/services/woo_commerce/products/vat.py            102     52     34      3    46%
 db_models/services/woo_commerce/utils.py                    48     19     30      4    55%
 ------------------------------------------------------------------------------------------
-TOTAL                                                    12917   4696   2950    534    60%
+TOTAL                                                    12909   4693   2952    533    60%

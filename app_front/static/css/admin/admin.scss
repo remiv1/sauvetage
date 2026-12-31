@@ -1,4 +1,5 @@
 @use '../core/variables' as v;
+@use '../core/pagination';
 @use 'sass:color';
 
 /* ============================================================================ */
@@ -578,19 +579,6 @@ details[open] > .accordion-toggle {
 .log-table-meta {
   margin-bottom: v.$space-xs;
   font-size: 0.82rem;
-}
-
-/* ── Pagination ──────────────────────────────────────────────────────────── */
-.pagination {
-  display: flex;
-  align-items: center;
-  gap: v.$space-sm;
-  justify-content: center;
-  padding: v.$space-md 0;
-}
-
-.pagination-info {
-  font-size: 0.88rem;
 }
 
 /* ── État vide ───────────────────────────────────────────────────────────── */

@@ -1,4 +1,5 @@
 {# Fragment HTMX — Tableau des commandes paginé #}
+{% from "common/pagination.html" import pagination %}
 
 {% set total_pages = (total / per_page) | round(0, 'ceil') | int %}
 {% set total_pages = total_pages if total_pages > 0 else 1 %}
@@ -11,6 +12,7 @@
 
 {# ── Tableau ────────────────────────────────────────────────────────────── #}
 {% if items %}
+{{ pagination(page, total_pages, 'order_htmx_list.order_table', '#order-table-wrapper', '#order-search-filters') }}
 <div class="table-responsive">
     <table class="order-table">
         <thead>
@@ -71,48 +73,7 @@
     </table>
 </div>
 
-{# ── Pagination ─────────────────────────────────────────────────────────── #}
-{% if total_pages > 1 %}
-<nav class="pagination">
-    {% if page > 1 %}
-    <button class="btn btn-secondary btn-sm"
-            hx-get="{{ url_for('order_htmx_list.order_table', page=page - 1) }}"
-            hx-target="#order-table-wrapper"
-            hx-swap="innerHTML"
-            hx-include="#order-search-filters">
-        &laquo; Précédent
-    </button>
-    {% endif %}
-
-    <span class="page-numbers">
-        {% for p in range(1, total_pages + 1) %}
-            {% if p == page %}
-                <span class="page-num current">{{ p }}</span>
-            {% elif p <= 3 or p > total_pages - 3 or (p >= page - 2 and p <= page + 2) %}
-                <button class="page-num"
-                        hx-get="{{ url_for('order_htmx_list.order_table', page=p) }}"
-                        hx-target="#order-table-wrapper"
-                        hx-swap="innerHTML"
-                        hx-include="#order-search-filters">
-                    {{ p }}
-                </button>
-            {% elif p == 4 or p == total_pages - 3 %}
-                <span class="page-ellipsis">…</span>
-            {% endif %}
-        {% endfor %}
-    </span>
-
-    {% if page < total_pages %}
-    <button class="btn btn-secondary btn-sm"
-            hx-get="{{ url_for('order_htmx_list.order_table', page=page + 1) }}"
-            hx-target="#order-table-wrapper"
-            hx-swap="innerHTML"
-            hx-include="#order-search-filters">
-        Suivant &raquo;
-    </button>
-    {% endif %}
-</nav>
-{% endif %}
+{{ pagination(page, total_pages, 'order_htmx_list.order_table', '#order-table-wrapper', '#order-search-filters') }}
 
 {% else %}
 <div class="no-results">

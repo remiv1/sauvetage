@@ -1,4 +1,10 @@
 {# ── Tableau détail des logs — fragment HTMX ─────────────────────────── #}
+{% from "common/pagination.html" import pagination %}
+{% set total_pages = ((total - 1) // per_page + 1) if total > 0 else 1 %}
+{% set pagination_params = {
+    'log_type': log_type, 'level': selected_level, 'method': selected_method,
+    'status': selected_status, 'user_id': user_id, 'year': year
+} %}
 {% set level_classes = {
     'DEBUG':    'badge-info',
     'INFO':     'badge-success',
@@ -24,10 +30,11 @@
 
 <div class="admin-table-wrapper">
     <div class="log-table-meta text-muted">
-        <small>{{ total }} entrée{{ 's' if total != 1 else '' }} — page {{ page }} / {{ ((total - 1) // per_page + 1) if total > 0 else 1 }}</small>
+        <small>{{ total }} entrée{{ 's' if total != 1 else '' }} — page {{ page }} / {{ total_pages }}</small>
     </div>
 
     {% if items %}
+    {{ pagination(page, total_pages, 'admin_logs.logs_table', '#logs-table-wrapper', params=pagination_params) }}
     <table class="admin-table">
         <thead>
             <tr>
@@ -79,25 +86,7 @@
         </tbody>
     </table>
 
-    {# Pagination #}
-    {% set total_pages = ((total - 1) // per_page + 1) if total > 0 else 1 %}
-    {% if total_pages > 1 %}
-    <div class="pagination">
-        {% if page > 1 %}
-        <button class="btn btn-sm btn-secondary"
-                hx-get="{{ url_for('admin_logs.logs_table') }}?log_type={{ log_type }}&level={{ selected_level }}&method={{ selected_method }}&status={{ selected_status }}&user_id={{ user_id }}&year={{ year }}&page={{ page - 1 }}"
-                hx-target="#logs-table-wrapper"
-                hx-swap="innerHTML">← Précédent</button>
-        {% endif %}
-        <span class="pagination-info text-muted">{{ page }} / {{ total_pages }}</span>
-        {% if page < total_pages %}
-        <button class="btn btn-sm btn-secondary"
-                hx-get="{{ url_for('admin_logs.logs_table') }}?log_type={{ log_type }}&level={{ selected_level }}&method={{ selected_method }}&status={{ selected_status }}&user_id={{ user_id }}&year={{ year }}&page={{ page + 1 }}"
-                hx-target="#logs-table-wrapper"
-                hx-swap="innerHTML">Suivant →</button>
-        {% endif %}
-    </div>
-    {% endif %}
+    {{ pagination(page, total_pages, 'admin_logs.logs_table', '#logs-table-wrapper', params=pagination_params) }}
 
     {% else %}
     <div class="empty-state">
